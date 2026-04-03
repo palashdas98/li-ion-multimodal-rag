@@ -1,0 +1,25 @@
+liion-multimodal-rag/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── main.py
+├── src/
+│   ├── ingestion/
+│   │   ├── pdf_parser.py
+│   │   ├── image_caption.py
+│   │   ├── embedder.py
+│   │   └── ingest_pipeline.py
+│   ├── retrieval/
+│   │   ├── vectorstore.py
+│   │   └── rag_chain.py
+│   ├── models/
+│   │   ├── llm.py
+│   │   └── vision.py
+│   └── api/
+│       ├── health.py
+│       ├── ingest.py
+│       └── query.py
+├── sample_documents/
+│   └── Operations Li-ion Technology.pdf
+└── screenshots/
