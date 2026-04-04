@@ -100,8 +100,8 @@ ComponentTechnologyJustificationPDF ParsingUnstructuredStrong multimodal extract
 4. Setup Instructions
 
 ```bash
-git clone https://github.com/yourusername/liion-multimodal-rag.git
-cd liion-multimodal-rag
+git clone https://github.com/palashdas98/li-ion-multimodal-rag.git
+cd li-ion-multimodal-rag
 pip install -r requirements.txt
 ```
 
