@@ -124,7 +124,17 @@ POST /query
 Accepts a question and returns an answer with source references.
 
 6. Screenshots
-(Embed required screenshots here from screenshots/ folder)
+Add your screenshot image files to the `screenshots/` folder. Use names like `screenshot-1.png`, `screenshot-2.png`, etc.
+
+Example layout:
+
+| Home / Status | Ingest PDF |
+|---|---|
+| ![Status](screenshots/screenshot-1.png) | ![Ingest](screenshots/screenshot-2.png) |
+| Query Result | Document Chunks |
+| ![Query](screenshots/screenshot-3.png) | ![Chunks](screenshots/screenshot-4.png) |
+
+If you add fewer images, simply remove the corresponding markdown lines.
 
 7. Limitations & Future Work
 Limitations
