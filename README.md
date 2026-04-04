@@ -1,6 +1,7 @@
 Multimodal RAG System for Li‑ion Battery Operations & Engineering Documents
 
-1. Problem Statement
+1. Problem Statement:
+
 Domain Identification
 This project is developed in the domain of Li‑ion Battery Engineering and Operations, with a specific focus on EV battery technology, battery pack design, cell chemistry selection, and lifecycle calculations. The target users include battery engineers, EV system designers, operations managers, and engineering trainees who work with highly technical, multimodal documentation during battery design, manufacturing, and evaluation processes.
 
@@ -92,51 +93,7 @@ flowchart LR
     LLM --> A1[Answer + Sources]
 
 
-    3. Technology Choices
-
-
-ComponentTechnologyJustificationPDF ParsingUnstructuredStrong multimodal extraction (text, tables, images)Image UnderstandingGPT‑4o‑Mini VisionConverts diagrams into searchable summariesEmbeddingsall‑MiniLM‑L6‑v2Lightweight, fast, suitable for technical textVector StoreFAISSSimple, local, no external service neededLLMGPT‑4o‑MiniStrong reasoning, low latency, cost‑effectiveAPI FrameworkFastAPIProduction‑grade, OpenAPI support
-
-4. Setup Instructions
-
-```bash
-git clone https://github.com/palashdas98/li-ion-multimodal-rag.git
-cd li-ion-multimodal-rag
-pip install -r requirements.txt
-```
-
-Create a `.env` file with your environment variables if needed, then start the server:
-
-```bash
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
-```
-
-Open the Swagger UI at:
-
-- http://127.0.0.1:8000/docs
-
-5. API Documentation
-GET /health
-Returns system uptime and readiness.
-POST /ingest
-Uploads and indexes a multimodal PDF.
-POST /query
-Accepts a question and returns an answer with source references.
-
-6. Screenshots
-Add your screenshot image files to the `screenshots/` folder. Use names like `screenshot-1.png`, `screenshot-2.png`, etc.
-
-Example layout:
-
-| Home / Status | Ingest PDF |
-|---|---|
-| ![Status](screenshots/screenshot-1.png) | ![Ingest](screenshots/screenshot-2.png) |
-| Query Result | Document Chunks |
-| ![Query](screenshots/screenshot-3.png) | ![Chunks](screenshots/screenshot-4.png) |
-
-If you add fewer images, simply remove the corresponding markdown lines.
-
-7. Limitations & Future Work
+3. Limitations & Future Work
 Limitations
 
 OCR quality depends on PDF image resolution
