@@ -1,6 +1,6 @@
 import time
 from src.ingestion.pdf_parser import parse_pdf
-from src.retrieval.vectorstore import store_chunks
+from src.retrieval.vector_store import store_chunks
 
 def ingest_pdf(file_path: str, filename: str):
     start = time.time()

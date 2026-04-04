@@ -1,8 +1,14 @@
 from src.models.llm import get_llm
-from src.retrieval.vectorstore import VECTORSTORE
+import logging
+import src.retrieval.vector_store as vector_store
+
+logger = logging.getLogger(__name__)
 
 def answer_query(question: str):
-    retriever = VECTORSTORE.as_retriever(search_kwargs={"k": 5})
+    if vector_store.VECTORSTORE is None:
+        raise ValueError("No documents have been ingested yet. Upload a PDF via /ingest before querying.")
+    
+    retriever = vector_store.VECTORSTORE.as_retriever(search_kwargs={"k": 5})
     docs = retriever.get_relevant_documents(question)
 
     context = "\n\n".join([d.page_content for d in docs])
