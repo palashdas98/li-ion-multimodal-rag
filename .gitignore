@@ -5,4 +5,5 @@ __pycache__/
 vector_store/
 *.pyc
 temp_*
+sample_documents/test_battery.pdf
 ``

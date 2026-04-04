@@ -98,13 +98,22 @@ flowchart LR
 ComponentTechnologyJustificationPDF ParsingUnstructuredStrong multimodal extraction (text, tables, images)Image UnderstandingGPT‑4o‑Mini VisionConverts diagrams into searchable summariesEmbeddingsall‑MiniLM‑L6‑v2Lightweight, fast, suitable for technical textVector StoreFAISSSimple, local, no external service neededLLMGPT‑4o‑MiniStrong reasoning, low latency, cost‑effectiveAPI FrameworkFastAPIProduction‑grade, OpenAPI support
 
 4. Setup Instructions
-Shellgit clone https://github.com/yourusername/liion-multimodal-rag.gitcd liion-multimodal-ragpip install -r requirements.txtShow more lines
-Create .env from .env.example and add your API key.
-Run:
-Shelluvicorn main:app --reloadShow more lines
-Access:
-http://127.0.0.1:8000/docs
 
+```bash
+git clone https://github.com/yourusername/liion-multimodal-rag.git
+cd liion-multimodal-rag
+pip install -r requirements.txt
+```
+
+Create a `.env` file with your environment variables if needed, then start the server:
+
+```bash
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open the Swagger UI at:
+
+- http://127.0.0.1:8000/docs
 
 5. API Documentation
 GET /health

@@ -7,9 +7,14 @@ logger = logging.getLogger(__name__)
 VECTORSTORE = None
 VECTORSTORE_DIR = "vector_store"
 VECTORSTORE_INDEX_NAME = "index"
+_LOADED = False
 
 def load_vector_store():
-    global VECTORSTORE
+    global VECTORSTORE, _LOADED
+    if _LOADED or VECTORSTORE is not None:
+        return
+    _LOADED = True
+    
     if not os.path.exists(VECTORSTORE_DIR):
         return
     try:
@@ -32,10 +37,11 @@ def save_vector_store():
     VECTORSTORE.save_local(VECTORSTORE_DIR, index_name=VECTORSTORE_INDEX_NAME)
     logger.info("Persisted vector store to disk")
 
-load_vector_store()
-
 def store_chunks(chunks, filename):
     global VECTORSTORE
+    # Lazy load on first use
+    load_vector_store()
+    
     if not chunks:
         raise ValueError("No text chunks to store")
     
